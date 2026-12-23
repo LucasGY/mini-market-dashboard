@@ -8,11 +8,9 @@ The first release is designed to run locally without sign-in, cloud services or 
 
 Start with the user stories and acceptance criteria, then review the proposed architecture and feature contract. Resolve open decisions before implementation and trace tests to the acceptance IDs.
 
-- [Product requirements](docs/PRD.md) define the MVP, business rules and acceptance criteria.
+- [Product requirements v1.3](docs/PRD.md) define the MVP, business rules and acceptance criteria.
 - [Architecture](docs/ARCHITECTURE.md) describes system boundaries, persistence, testing and the planned local workflow.
 - [Feature 001 — Market Dashboard](docs/specs/001-market-dashboard.md) specifies the UI states, API contract, snapshot schema and verification checklist.
-
-The supplied PRD is v1.2. The architecture and feature specification reference v1.3. Confirm the baseline before implementation.
 
 ## Planned technology stack
 

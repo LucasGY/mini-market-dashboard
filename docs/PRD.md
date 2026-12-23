@@ -2,7 +2,7 @@
 
 | Document field | Value |
 | --- | --- |
-| Version | 1.2 |
+| Version | 1.3 |
 | Date | 21 December 2026 |
 | Release | Local development, synthetic data only |
 | Status | Dashboard requirements agreed. |
@@ -124,18 +124,7 @@ Clear the error after a successful retry. A storage read error is a load failure
 
 Live market feeds, historical charts, automatic refresh, streaming, trading calendars, authentication, watchlists, portfolios, dark mode, localisation and cloud deployment are outside the first release.
 
-## 9. Instructions for an autonomous coding agent
-
-Use this document as the product acceptance baseline for a future implementation task. It does not authorise implementation or deployment by itself.
-
-1. Inspect the repository instructions and existing project structure before planning changes. Preserve compatible conventions.
-2. Use the reload behaviour in Section 3 as the working assumption and document it in the change summary.
-3. For reproducible local examples, use simulated previous closes of 6,000.00 for SPX and 20,000.00 for NDX unless existing project fixtures specify otherwise. These are suggested defaults, not market quotes.
-4. Deliver the first-load and saved-read journeys first, followed by refresh, validation, recovery and responsive presentation. Keep all deferred features outside the change.
-5. Verify calculation boundaries with deterministic tests, persistence and rollback with SQLite integration tests, and the user journeys in a browser.
-6. Report the commands run, results by acceptance ID, any skipped checks and remaining assumptions. Never report an unexecuted check as passing.
-
-## 10. Definition of done
+## 9. Definition of done
 
 - [ ] All five stories and FR-01 through FR-09 are covered by the delivered behaviour.
 - [ ] AC-01 through AC-15 pass with recorded evidence, including both viewport widths and Eastern Time conversions.

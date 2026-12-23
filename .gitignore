@@ -1,0 +1,36 @@
+# .NET build and developer files
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.nupkg
+
+# npm, Vite and TypeScript
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# Local configuration
+.env
+.env.*
+!.env.example
+*.local
+
+# SQLite database, journals and sidecars (keep src/api/Data/ tracked)
+/src/api/data/
+
+# Test and coverage output
+TestResults/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+*.coverage
+*.coveragexml
+
+# Desktop metadata
+.DS_Store
+Thumbs.db

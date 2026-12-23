@@ -1,0 +1,53 @@
+name: Dashboard CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: dashboard-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: src/web/package-lock.json
+      - run: dotnet tool restore
+      - run: dotnet restore --locked-mode
+      - run: dotnet build -c Release --no-restore
+      - name: Run API tests
+        shell: bash
+        run: dotnet test -c Release --no-build | tee backend-tests.log
+      - run: dotnet ef migrations has-pending-model-changes --project src/api --configuration Release --no-build
+      - working-directory: src/web
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm run test:unit -- --reporter=default --reporter=junit --outputFile.junit=unit.xml
+          npm run build
+          npx playwright install --with-deps chromium
+          npm run test:e2e -- --reporter=list,html
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification
+          if-no-files-found: ignore
+          path: |
+            backend-tests.log
+            src/web/unit.xml
+            src/web/test-results/
+            src/web/playwright-report/
